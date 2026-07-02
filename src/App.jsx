@@ -1,13 +1,11 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { initializeApp } from 'firebase/app';
+import { Link } from 'react-router-dom';
 import {
-  getAuth,
   onAuthStateChanged,
   signInAnonymously,
   signInWithCustomToken
 } from 'firebase/auth';
 import {
-  getFirestore,
   collection,
   doc,
   onSnapshot,
@@ -17,15 +15,9 @@ import {
 } from 'firebase/firestore';
 import {
   Users, Rocket, Target, BarChart3, TrendingUp,
-  CheckCircle2, MessageSquare, Shield, Zap, Send, PlusCircle
+  CheckCircle2, MessageSquare, Shield, Zap, Send, PlusCircle, Sparkles
 } from 'lucide-react';
-
-// --- FIREBASE CONFIGURATION ---
-const firebaseConfig = JSON.parse(import.meta.env.VITE_FIREBASE_CONFIG || '{}');
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const appId = import.meta.env.VITE_APP_ID || 'claude-cowork-v1';
+import { auth, db, appId } from './firebase';
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -178,6 +170,13 @@ export default function App() {
             <span className="text-slate-500 font-medium">Million Dollar Playbook</span>
           </div>
           <div className="flex items-center gap-4">
+            <Link
+              to="/deck"
+              className="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition-colors"
+            >
+              <Sparkles size={14} className="text-emerald-400" /> Deck Generator
+            </Link>
+            <div className="h-4 w-[1px] bg-slate-200 mx-2"></div>
             <div className="flex -space-x-2">
               <div className="w-8 h-8 rounded-full bg-blue-500 border-2 border-white flex items-center justify-center text-[10px] text-white font-bold">ME</div>
               <div className="w-8 h-8 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center text-[10px] text-white font-bold">AI</div>
